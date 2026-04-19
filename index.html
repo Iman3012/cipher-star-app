@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>⭐ Моё сердце принадлежит тебе</title>
+
+<style>
+body {
+    background: #0b0b0f;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+}
+
+.container {
+    margin-top: 40px;
+}
+
+input {
+    padding: 10px;
+    width: 80%;
+    border-radius: 10px;
+    border: none;
+}
+
+button {
+    padding: 10px 15px;
+    margin: 5px;
+    border: none;
+    border-radius: 10px;
+    background: #222;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+#output {
+    margin-top: 20px;
+    font-size: 18px;
+    opacity: 0;
+    transition: 0.5s;
+}
+</style>
+</head>
+
+<body>
+
+<h2>⭐ Шифратор</h2>
+
+<div class="container">
+
+<input id="text" placeholder="Введите текст">
+
+<br><br>
+
+<button onclick="encrypt()">🔐 Зашифровать</button>
+<button onclick="decrypt()">🔓 Расшифровать</button>
+<button onclick="secret()">⭐ Секрет</button>
+
+<p id="output"></p>
+
+</div>
+
+<script>
+
+const cipher = {
+'А':'Г','Б':'И','В':'ГИ','Д':'ГИГ','Е':'ИГИ','Ё':'ИГГ',
+'Ж':'ГИИ','З':'ИИГ','И':'ГГИ','Й':'ГУ','К':'ИМ','Л':'ГМ',
+'М':'ИУ','Н':'МУ','О':'УМ','П':'МИ','Р':'УИ','С':'МГ',
+'Т':'Л','У':'А','Ф':'ЛА','Х':'АЛ','Ц':'Н','Ч':'Д',
+'Ш':'НД','Щ':'ДН','Ъ':'ДГ','Ы':'НГ','Ь':'ДА',
+'Э':'ГА','Ю':'ДИ','Я':'НИ'
+};
+
+const reverse = Object.fromEntries(Object.entries(cipher).map(([k,v]) => [v,k]));
+
+let secretMode = false;
+
+function show(text){
+    let out = document.getElementById("output");
+    out.innerText = text;
+    out.style.opacity = 1;
+}
+
+function encrypt(){
+    let text = document.getElementById("text").value.toUpperCase();
+    let res = [];
+
+    for(let c of text){
+        if(cipher[c]) res.push(cipher[c]);
+        else if(c===' ') res.push(' ');
+        else res.push(c);
+    }
+
+    let final = res.join('+');
+
+    if(secretMode){
+        final = btoa(final);
+    }
+
+    show(final);
+}
+
+function decrypt(){
+    let text = document.getElementById("text").value;
+
+    if(secretMode){
+        text = atob(text);
+    }
+
+    let parts = text.split('+');
+    let res = "";
+
+    for(let p of parts){
+        res += reverse[p] || p;
+    }
+
+    show(res);
+}
+
+function secret(){
+    let code = prompt("Введите пароль:");
+    if(code === "05.04.2026"){
+        secretMode = !secretMode;
+        alert("⭐ Секретный режим: " + (secretMode ? "ВКЛ" : "ВЫКЛ"));
+    } else {
+        alert("❌ Неверный пароль");
+    }
+}
+
+</script>
+
+</body>
+</html>
